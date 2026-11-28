@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { airports, getAirport } from '@/lib/airports-data'
 import { titoloTratta, tratteDaAeroporto } from '@/lib/seo/tratte'
+import { campoAeroporto, richiestaHref } from '@/lib/richiesta-link'
 
 interface Props {
   params: Promise<{ aeroporto: string }>
@@ -56,7 +57,7 @@ export default async function AeroportoPage({ params }: Props) {
             : `Tutti i voli in partenza dall'${airport.name} (${airport.code}) operati da compagnie europee sono coperti dal Reg. CE 261/2004. Se hai subito un disservizio, hai diritto al risarcimento.`}
         </p>
         <Link
-          href="/richiesta"
+          href={richiestaHref({ from: campoAeroporto(airport.citta, airport.code) })}
           className="mt-8 inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
         >
           Richiedi il rimborso — è gratis
@@ -179,7 +180,7 @@ export default async function AeroportoPage({ params }: Props) {
           Hai subito un disservizio con un volo da {airport.citta}? Non perdere il tuo diritto al rimborso.
         </p>
         <Link
-          href="/richiesta"
+          href={richiestaHref({ from: campoAeroporto(airport.citta, airport.code) })}
           className="inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
         >
           Inizia la tua richiesta — nessun costo
