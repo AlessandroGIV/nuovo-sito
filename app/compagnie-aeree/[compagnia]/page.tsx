@@ -37,6 +37,14 @@ export default async function CompagniaPage({ params }: Props) {
 
   return (
     <main className="bg-[#072534] text-white">
+      {airline.avviso && (
+        <div className="container mx-auto px-4 pt-6">
+          <p role="note" className="mx-auto max-w-3xl rounded-lg border border-[#FFC300]/60 bg-[#FFC300]/10 px-4 py-3 text-white/90">
+            {airline.avviso}
+          </p>
+        </div>
+      )}
+
       {/* Hero */}
       <section className="container mx-auto px-4 py-16 text-center">
         <p className="text-white/60 text-sm mb-3 uppercase tracking-widest">
@@ -46,7 +54,7 @@ export default async function CompagniaPage({ params }: Props) {
           Rimborso volo {airline.name}: fino a €600 se hai subito un disservizio
         </h1>
         <p className="mt-5 text-white/85 max-w-2xl mx-auto text-lg">
-          Il Regolamento CE 261/2004 obbliga {airline.name} a risarcirti per voli cancellati, in ritardo di oltre 3 ore o con imbarco negato. Nessun anticipo, nessuna burocrazia.
+          Se {airline.name} ha cancellato il volo, è arrivata con oltre 3 ore di ritardo o ti ha negato l&apos;imbarco, puoi avere diritto a una compensazione (art. 7 Reg. CE 261/2004). Nessun anticipo, nessuna burocrazia.
         </p>
         <Link
           href="/richiesta"

@@ -25,9 +25,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: subpage.title(airline.name),
     description: subpage.description(airline.name),
-    // Testo identico per tutte le compagnie (cambia solo il nome): fuori dall'indice finché
-    // ogni sottopagina non ha contenuto proprio della compagnia. I link restano seguiti.
-    robots: { index: false, follow: true },
   }
 }
 
@@ -46,6 +43,8 @@ export default async function SottopaginaCompagniaPage({ params }: Props) {
         <nav className="text-sm text-white/50 flex gap-2 flex-wrap">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <span>/</span>
+          <Link href="/compagnie-aeree" className="hover:text-white transition-colors">Compagnie aeree</Link>
+          <span>/</span>
           <Link href={`/compagnie-aeree/${compagnia}`} className="hover:text-white transition-colors">
             {airline.name}
           </Link>
@@ -53,6 +52,14 @@ export default async function SottopaginaCompagniaPage({ params }: Props) {
           <span className="text-white/80">{subpage.label}</span>
         </nav>
       </div>
+
+      {airline.avviso && (
+        <div className="container mx-auto px-4 pt-6">
+          <p role="note" className="mx-auto max-w-3xl rounded-lg border border-[#FFC300]/60 bg-[#FFC300]/10 px-4 py-3 text-white/90">
+            {airline.avviso}
+          </p>
+        </div>
+      )}
 
       {/* Hero */}
       <section className="container mx-auto px-4 py-12 text-center">

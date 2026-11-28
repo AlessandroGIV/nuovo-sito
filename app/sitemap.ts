@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/posts'
-import { airlines } from '@/lib/airlines-data'
+import { airlines, airlineSubpages } from '@/lib/airlines-data'
 import { airports } from '@/lib/airports-data'
 import { ec261Pages } from '@/lib/ec261-data'
 import { DISSERVIZI } from '@/lib/seo/disservizi'
@@ -27,6 +27,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.85,
     })
+    for (const sub of airlineSubpages) {
+      airlineEntries.push({
+        url: `${BASE_URL}/compagnie-aeree/${airline.slug}/${sub.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.75,
+      })
+    }
   }
 
   // Pagine aeroporti

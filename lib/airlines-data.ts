@@ -5,6 +5,8 @@ export interface Airline {
   paese: string
   tipo: 'low-cost' | 'tradizionale'
   rimborsoSlug?: string
+  /** Avviso mostrato in cima alle pagine della compagnia (es. vettore che non opera più nell'UE) */
+  avviso?: string
 }
 
 export const airlines: Airline[] = [
@@ -52,7 +54,7 @@ export const airlines: Airline[] = [
   { slug: 'tunisair', name: 'Tunisair', iata: 'TU', paese: 'Tunisia', tipo: 'tradizionale' },
   { slug: 'egyptair', name: 'EgyptAir', iata: 'MS', paese: 'Egitto', tipo: 'tradizionale' },
   { slug: 'ethiopian', name: 'Ethiopian Airlines', iata: 'ET', paese: 'Etiopia', tipo: 'tradizionale' },
-  { slug: 'aeroflot', name: 'Aeroflot', iata: 'SU', paese: 'Russia', tipo: 'tradizionale' },
+  { slug: 'aeroflot', name: 'Aeroflot', iata: 'SU', paese: 'Russia', tipo: 'tradizionale', avviso: "Dal 2022 Aeroflot non opera voli da e per gli aeroporti dell'Unione europea, chiusi ai vettori russi. Il Reg. CE 261/2004 può riguardare solo voli Aeroflot partiti da un aeroporto dell'Unione prima di quella data, nei limiti dei termini per agire." },
 ]
 
 export function getAirline(slug: string): Airline | undefined {
