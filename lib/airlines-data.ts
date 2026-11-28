@@ -78,7 +78,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       `Volo ${n} cancellato o in ritardo? Hai diritto a un risarcimento fino a €600 ai sensi del Reg. CE 261/2004. Nessun anticipo richiesto.`,
     h1: (n) => `Risarcimento volo ${n}: come ottenere fino a €600`,
     intro: (n) =>
-      `Se il tuo volo ${n} è stato cancellato o è arrivato in ritardo di oltre 3 ore, hai diritto a un risarcimento fino a €600 per passeggero in base al Regolamento CE 261/2004. Giustizia In Volo gestisce tutto gratuitamente: paghiamo solo se otteniamo il rimborso.`,
+      `Se il tuo volo ${n} è stato cancellato o è arrivato in ritardo di oltre 3 ore, puoi avere diritto a una compensazione fino a €600 per passeggero (art. 7 Reg. CE 261/2004). Giustizia In Volo non chiede anticipi: tratteniamo una quota solo sull'importo effettivamente ottenuto.`,
     faqs: (n) => [
       {
         q: `A quanto ammonta il risarcimento per un volo ${n} cancellato?`,
@@ -94,7 +94,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `Il mio volo ${n} era in codeshare. Ho diritto al risarcimento?`,
-        a: `Sì, se il volo operativo era di ${n} o di un vettore europeo, il Reg. CE 261/2004 si applica.`,
+        a: `Conta il vettore che ha operato il volo, non quello che ha venduto il biglietto. Il Reg. CE 261/2004 si applica a tutti i voli in partenza da un aeroporto dell'Unione e ai voli in arrivo nell'Unione da un Paese terzo se operati da un vettore comunitario (art. 3, par. 1).`,
       },
     ],
   },
@@ -162,11 +162,11 @@ export const airlineSubpages: AirlineSubpage[] = [
       `Cerchi i contatti di ${n} per un rimborso? Scopri come contattare la compagnia e perché affidarti a Giustizia In Volo è più efficace.`,
     h1: (n) => `Contatti ${n}: come richiedere rimborso o assistenza`,
     intro: (n) =>
-      `Contattare direttamente ${n} per ottenere un rimborso può richiedere settimane o mesi senza risultato. Le compagnie aeree spesso ignorano le richieste individuali o offrono voucher inferiori al dovuto. Giustizia In Volo agisce per tuo conto con strumenti legali.`,
+      `Puoi chiedere il rimborso direttamente a ${n}. Se la compagnia non risponde, offre un voucher al posto del denaro o respinge la richiesta, Giustizia In Volo può agire per tuo conto.`,
     faqs: (n) => [
       {
         q: `Come posso contattare ${n} per un rimborso?`,
-        a: `Puoi usare il sito ufficiale di ${n} o il loro servizio clienti. Tuttavia, i tempi medi di risposta superano spesso i 30 giorni.`,
+        a: `Puoi usare il modulo reclami sul sito ufficiale di ${n} o il suo servizio clienti. Conserva una copia della richiesta e la data di invio.`,
       },
       {
         q: `${n} non risponde alla mia richiesta di rimborso. Cosa posso fare?`,
@@ -178,7 +178,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `Perché affidarmi a Giustizia In Volo invece di contattare ${n} da solo?`,
-        a: `Le richieste inviate da uno studio legale hanno una probabilità di successo molto più alta. E non paghi nulla se non otteniamo il rimborso.`,
+        a: `Ci occupiamo noi della richiesta e, se serve, dell'azione davanti al giudice. Non chiediamo anticipi: tratteniamo una quota solo sull'importo effettivamente ottenuto.`,
       },
     ],
   },
@@ -202,7 +202,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `${n} dice che il ritardo è dovuto a maltempo. Ho diritto al risarcimento?`,
-        a: `Il maltempo straordinario è una "circostanza eccezionale". Tuttavia ${n} deve dimostrarlo. Spesso le compagnie usano questa scusa in modo improprio.`,
+        a: `Condizioni meteorologiche incompatibili con il volo possono costituire una circostanza eccezionale (considerando 14 Reg. CE 261/2004). L'onere di provarla, e di provare di aver adottato tutte le misure ragionevoli, spetta a ${n} (art. 5, par. 3).`,
       },
       {
         q: `Posso richiedere il risarcimento per un volo ${n} di anni fa?`,
@@ -238,7 +238,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `${n} ha cambiato il mio volo all'ultimo momento. È considerato cancellazione?`,
-        a: `Se la modifica supera le 3 ore sull'orario di arrivo, viene trattata come cancellazione e ti dà diritto al risarcimento.`,
+        a: `Dipende da quanto è cambiato l'orario e da quando te l'hanno comunicato. In alcuni casi la modifica equivale a una cancellazione (art. 5 Reg. CE 261/2004). Inviaci i dati del volo e lo verifichiamo.`,
       },
     ],
   },

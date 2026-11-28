@@ -1,0 +1,22 @@
+# SEO Roast Roadmap: giustiziainvolo.it (2026-11-28)
+
+Verdetto: il sito pubblicava 813 pagine. Dalla home se ne raggiungevano 522, e 264 di quelle indicizzate erano la stessa pagina con il nome della compagnia cambiato.
+
+Robots, sitemap, 404, canonical, accesso dei crawler AI e prezzi leggibili su `/compenso` sono a posto. Il problema non è la scansione ma l'architettura: link interni e contenuto duplicato.
+
+| # | Livello | Problema | Impatto sui ricavi | Correzione | Responsabile | Stato |
+|---|---|---|---|---|---|---|
+| 1 | FATAL | 291 pagine su 813 della sitemap non avevano nessun link interno (crawl dalla home del 28/11). Tra queste 38 delle 44 pagine compagnia, 6 aeroporti, 8 guide `/ec261` e tutte le 11 landing `/rimborso-*`. `/compagnie-aeree`, `/aeroporti` e `/ec261` davano 404. | Google scopre queste pagine solo dalla sitemap, attribuisce loro poco valore e non le posiziona sulle query delle compagnie | Create le pagine indice `/compagnie-aeree`, `/aeroporti` e `/ec261`. Nuova colonna «Rimborsi» nel footer con i 4 hub. Orfane da 291 a 11, profondità massima da 4 a 2 clic. | agente | nella PR |
+| 2 | REVENUE | 264 sottopagine `/compagnie-aeree/{x}/{risarcimento,bagagli,overbooking,contatti,faq,tracking-volo}` identiche al 96-100% tra compagnie: cambia solo il nome. | Google declassa l'intero template, comprese le 44 pagine compagnia buone che stanno sullo stesso percorso | `noindex, follow` e rimozione dalla sitemap (da 813 a 552 URL). Le pagine restano online per gli utenti. | agente | nella PR |
+| 3 | REVENUE | Testi delle sottopagine contrari a `content/LINEE-EDITORIALI.md`: FAQ sul codeshare sbagliata per i vettori extra-UE, «probabilità di successo molto più alta», «oltre 30 giorni», giudizi sui vettori senza fonte, «hai diritto» incondizionato. | Contenuto YMYL inesatto: rischio di reclami e di perdere fiducia, sia da Google sia dai clienti | Riscritte le 7 frasi con i rimandi agli articoli (art. 3 par. 1, art. 5 par. 3, considerando 14, art. 7) | agente → **revisione legale di Alessandro** | nella PR |
+| 4 | REVENUE | Cannibalizzazione: `/rimborso-ryanair` (251 parole, 0 link interni) compete con `/compagnie-aeree/ryanair` (227 link interni) e `/blog/ryanair-non-rimborsa-...` per «rimborso volo ryanair». Lo stesso vale per le altre 10 compagnie. | Google divide i segnali tra due URL e nessuno dei due sale in prima pagina | **Decisione richiesta.** (a) Se le `/rimborso-*` sono landing per Google Ads: `noindex` e restano per gli annunci. (b) Se no: 301 verso `/compagnie-aeree/{x}`. Verificare prima in Search Console quale URL riceve impressioni. | Alessandro | da decidere |
+| 5 | REVENUE | La pagina Aeroflot (e le sue 6 sottopagine) promette «fino a €600». Aeroflot non vola nell'UE dal 2022. | Pagina fuorviante su un servizio legale | Rimuovere Aeroflot da `lib/airlines-data.ts` (risponde 404) oppure aggiungere un avviso | Alessandro | da decidere |
+| 6 | COMPOUNDING | La home non ha dati strutturati (0 blocchi JSON-LD). | Google e le AI non collegano il marchio a un'entità «servizio legale» | Aggiungere `Organization`/`LegalService` con nome, logo, email e area servita in `app/layout.tsx` | agente | prossimo |
+| 7 | COMPOUNDING | Le 432 pagine `/voli` sono simili al 95% tra loro, pur con 1.500 parole e dati della tratta. | Oggi reggono. Se Search Console mostra molte pagine «Scansionata, ma attualmente non indicizzata», il template va differenziato. | Controllare il report Pagine in Search Console tra 4 settimane | Alessandro | da monitorare |
+| 8 | COMPOUNDING | Le 44 pagine compagnia hanno circa 300-420 parole, con poco contenuto specifico della compagnia. | Pagine deboli sulle query «rimborso volo {compagnia}» | Arricchire con dati verificati: sede reclami, ADR/ENAC competente, tratte da `lib/seo/tratte.ts` | agente | prossimo |
+| 9 | COMPOUNDING | L'apex `giustiziainvolo.it` reindirizza con 307 (temporaneo) invece di 308. | Piccola perdita di segnali dai link verso l'apex | Vercel → Domains → apex → Redirect «Permanent (308)» | Alessandro | prossimo |
+| 10 | COMPOUNDING | Profilo backlink e visibilità nelle risposte AI non misurati. | Impossibile sapere quanti link servono per competere | Servono i dati di Search Console (o Ahrefs/DataForSEO) | Alessandro | da avviare |
+
+## Fluff (ignorare finché le righe sopra non sono chiuse)
+- `llms.txt` assente (opzionale)
+- Alt text e lunghezza delle meta non controllati

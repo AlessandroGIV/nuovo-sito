@@ -25,6 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: subpage.title(airline.name),
     description: subpage.description(airline.name),
+    // Testo identico per tutte le compagnie (cambia solo il nome): fuori dall'indice finché
+    // ogni sottopagina non ha contenuto proprio della compagnia. I link restano seguiti.
+    robots: { index: false, follow: true },
   }
 }
 
