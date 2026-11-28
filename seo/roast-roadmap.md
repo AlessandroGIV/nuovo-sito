@@ -39,3 +39,10 @@ Le pagine tratta sono il motore del sito. Prossimo lavoro di contenuto: `/ec261/
 ## Fluff (ignorare finché le righe sopra non sono chiuse)
 - `llms.txt` assente (opzionale)
 - Alt text e lunghezza delle meta non controllati
+
+## Conversione (obiettivo unico: moduli /richiesta inviati)
+
+- **Fatto:** i pulsanti delle pagine tratta, aeroporto e compagnia aprono `/richiesta` con aeroporti e compagnia già compilati.
+- **Fatto:** eventi GA4 `lead_form_step` (passo raggiunto) e `generate_lead` (modulo inviato), senza dati personali.
+- **Da fare (Alessandro, 2 minuti):** in Analytics → Amministrazione → Eventi segnare `generate_lead` come **evento chiave**. Da quel momento Rapporti → Coinvolgimento → Pagine di destinazione mostra i lead per pagina.
+- **A fine dicembre:** confrontare i lead per sezione (`/voli`, sottopagine, `/ec261`) e spostare l'impegno SEO sulla sezione che converte, non su quella con più impressioni.

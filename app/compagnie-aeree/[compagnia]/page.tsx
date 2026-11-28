@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { airlines, airlineSubpages, getAirline } from '@/lib/airlines-data'
 import { titoloTratta, tratteDelVettore } from '@/lib/seo/tratte'
+import { richiestaHref } from '@/lib/richiesta-link'
 
 interface Props {
   params: Promise<{ compagnia: string }>
@@ -57,7 +58,7 @@ export default async function CompagniaPage({ params }: Props) {
           Se {airline.name} ha cancellato il volo, è arrivata con oltre 3 ore di ritardo o ti ha negato l&apos;imbarco, puoi avere diritto a una compensazione (art. 7 Reg. CE 261/2004). Nessun anticipo, nessuna burocrazia.
         </p>
         <Link
-          href="/richiesta"
+          href={richiestaHref({ airline: airline.name })}
           className="mt-8 inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
         >
           Richiedi il rimborso — è gratis
@@ -172,7 +173,7 @@ export default async function CompagniaPage({ params }: Props) {
           I termini per agire nei confronti di {airline.name} sono brevi. Invia la richiesta il prima possibile.
         </p>
         <Link
-          href="/richiesta"
+          href={richiestaHref({ airline: airline.name })}
           className="inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
         >
           Inizia la tua richiesta — nessun costo
