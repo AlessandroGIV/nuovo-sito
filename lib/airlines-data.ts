@@ -103,12 +103,12 @@ export const airlineSubpages: AirlineSubpage[] = [
   {
     slug: 'bagagli',
     label: 'Bagagli',
-    title: (n) => `Bagaglio ${n} Smarrito o Danneggiato | Rimborso – Giustizia In Volo`,
+    title: (n) => `Bagaglio ${n} smarrito o danneggiato: PIR, reclamo e rimborso | Giustizia In Volo`,
     description: (n) =>
-      `${n} ha perso, danneggiato o ritardato il tuo bagaglio? Scopri i tuoi diritti e come ottenere il risarcimento fino a €1.600.`,
+      `${n} ha perso, danneggiato o ritardato il tuo bagaglio? Cosa fare subito, il modulo PIR, i termini per il reclamo e come ottenere il risarcimento.`,
     h1: (n) => `Bagaglio ${n}: cosa fare se è perso, danneggiato o in ritardo`,
     intro: (n) =>
-      `Se ${n} ha perso, danneggiato o consegnato in ritardo il tuo bagaglio, hai diritto a un risarcimento fino a circa 1.400 DSP (circa €1.600) ai sensi della Convenzione di Montreal. La prima cosa da fare è compilare il modulo PIR (Property Irregularity Report) in aeroporto prima di lasciare il terminal.`,
+      `Se ${n} ha perso, danneggiato o consegnato in ritardo il tuo bagaglio, puoi avere diritto a un risarcimento entro il massimale previsto dalla Convenzione di Montreal (art. 22). La prima cosa da fare è compilare il modulo PIR (Property Irregularity Report) in aeroporto prima di lasciare il terminal.`,
     faqs: (n) => [
       {
         q: `${n} ha perso il mio bagaglio: cosa devo fare subito?`,
@@ -120,7 +120,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `Qual è il risarcimento massimo per un bagaglio perso da ${n}?`,
-        a: `La Convenzione di Montreal prevede un massimale di circa 1.400 DSP, equivalenti a circa €1.600.`,
+        a: `La Convenzione di Montreal fissa un massimale per passeggero espresso in diritti speciali di prelievo (art. 22), rivisto periodicamente. L'importo dipende dal danno che riesci a documentare.`,
       },
       {
         q: `Posso richiedere rimborso per i beni acquistati d'urgenza mentre aspettavo il bagaglio?`,
@@ -219,7 +219,7 @@ export const airlineSubpages: AirlineSubpage[] = [
   {
     slug: 'tracking-volo',
     label: 'Tracking Volo',
-    title: (n) => `Tracking Volo ${n} | Monitora il Tuo Volo – Giustizia In Volo`,
+    title: (n) => `Volo ${n} in ritardo? Stato del volo e rimborso | Giustizia In Volo`,
     description: (n) =>
       `Monitora in tempo reale il tuo volo ${n}. Scopri ritardi e cancellazioni e richiedi subito il rimborso se hai subito un disservizio.`,
     h1: (n) => `Tracking volo ${n}: monitora ritardi e cancellazioni`,
