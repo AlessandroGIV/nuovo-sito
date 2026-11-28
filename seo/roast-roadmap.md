@@ -16,7 +16,7 @@ Robots, sitemap, 404, canonical, accesso dei crawler AI e prezzi leggibili su `/
 | 6 | COMPOUNDING | La home non ha dati strutturati (0 blocchi JSON-LD). | Google e le AI non collegano il marchio a un'entità «servizio legale» | Aggiungere `Organization`/`LegalService` con nome, logo, email e area servita in `app/layout.tsx` | agente | prossimo |
 | 7 | COMPOUNDING | Le 432 pagine `/voli` sono simili al 95% tra loro, pur con 1.500 parole e dati della tratta. | Oggi reggono. Se Search Console mostra molte pagine «Scansionata, ma attualmente non indicizzata», il template va differenziato. | Controllare il report Pagine in Search Console tra 4 settimane | Alessandro | da monitorare |
 | 8 | COMPOUNDING | Le 44 pagine compagnia hanno circa 300-420 parole, con poco contenuto specifico della compagnia. | Pagine deboli sulle query «rimborso volo {compagnia}» | Arricchire con dati verificati: sede reclami, ADR/ENAC competente, tratte da `lib/seo/tratte.ts` | agente | prossimo |
-| 9 | COMPOUNDING | L'apex `giustiziainvolo.it` reindirizza con 307 (temporaneo) invece di 308. | Piccola perdita di segnali dai link verso l'apex | Vercel → Domains → apex → Redirect «Permanent (308)» | Alessandro | prossimo |
+| 9 | COMPOUNDING | L'apex `giustiziainvolo.it` reindirizza con 307 (temporaneo) invece di 308. | Piccola perdita di segnali dai link verso l'apex | Vercel → Domains → apex → Redirect «Permanent (308)» | Alessandro | fatto 28/11 (verificato: 308) |
 | 10 | COMPOUNDING | Profilo backlink e visibilità nelle risposte AI non misurati. | Impossibile sapere quanti link servono per competere | Servono i dati di Search Console (o Ahrefs/DataForSEO) | Alessandro | da avviare |
 
 ## Fluff (ignorare finché le righe sopra non sono chiuse)
