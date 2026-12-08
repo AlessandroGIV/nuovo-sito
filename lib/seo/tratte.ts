@@ -27,14 +27,19 @@ export const VERIFICA_TRATTE = {
  *             Ryanair MXP → CAG, PSR, REG, SUF; easyJet MXP → OLB, BDS, CAG. Tutte nell'elenco non stagionale delle pagine
  *             Wikipedia (EN) di Fiumicino e Malpensa lette il 24.11.2026. Flightera ancora non leggibile (errore del sito),
  *             il sito di ADR non leggibile, quello di Malpensa senza elenco destinazioni: manca il secondo riscontro.
+ * 08.12.2026  ricontrollate tutte le tratte in partenza da BGY e NAP (33, tutte confermate, nessuna segnata stagionale) e aggiunte
+ *             15 tratte: Ryanair BGY → BDS, SUF, TPS, REG, PSR, VIE, BUD, VLC, OPO; Ryanair NAP → TRN, GOA, CAG;
+ *             easyJet NAP → CAG, PMO, BER. Fonte le pagine «flights from» di flightconnections.com per Bergamo e Napoli
+ *             (vettori per destinazione, nessuna nota stagionale), copia del 07.12.2026. Wikipedia e Flightera non lette
+ *             (richiesta di lettura non approvata in tempo / pagina non raggiungibile): manca il secondo riscontro.
  */
 const LOTTO: Record<string, Record<string, string[]>> = {
   ryanair: {
     BRI: ['AGP', 'MAD', 'STN', 'CRL', 'BGY', 'MXP', 'BLQ', 'FCO', 'TRN', 'VCE', 'CTA', 'PMO', 'CAG', 'PSA', 'VRN', 'GOA', 'VIE', 'ATH'],
     FCO: ['BCN', 'MAD', 'AGP', 'SVQ', 'LIS', 'DUB', 'CTA', 'PMO', 'BRI', 'TFS', 'BDS', 'TPS', 'BER', 'VIE', 'ATH'],
     MXP: ['BCN', 'MAD', 'CTA', 'PMO', 'BRI', 'NAP', 'STN', 'DUB', 'CAG', 'PSR', 'REG', 'SUF'],
-    BGY: ['BCN', 'MAD', 'AGP', 'LIS', 'STN', 'DUB', 'CRL', 'CTA', 'PMO', 'BRI', 'NAP', 'CAG'],
-    NAP: ['BCN', 'STN', 'DUB', 'BGY', 'MXP', 'VCE', 'CTA', 'PMO'],
+    BGY: ['BCN', 'MAD', 'AGP', 'LIS', 'STN', 'DUB', 'CRL', 'CTA', 'PMO', 'BRI', 'NAP', 'CAG', 'BDS', 'SUF', 'TPS', 'REG', 'PSR', 'VIE', 'BUD', 'VLC', 'OPO'],
+    NAP: ['BCN', 'STN', 'DUB', 'BGY', 'MXP', 'VCE', 'CTA', 'PMO', 'TRN', 'GOA', 'CAG'],
     CTA: ['FCO', 'MXP', 'BGY', 'BLQ', 'VCE', 'TRN', 'PSA', 'NAP', 'STN'],
     BLQ: ['BCN', 'MAD', 'AGP', 'STN', 'DUB', 'CTA', 'PMO', 'BRI', 'CAG', 'BDS', 'SUF', 'OLB', 'LIS', 'VIE', 'ATH'],
     VCE: ['BCN', 'STN', 'DUB', 'CTA', 'PMO', 'NAP'],
@@ -43,7 +48,7 @@ const LOTTO: Record<string, Record<string, string[]>> = {
     BRI: ['MXP', 'LGW'],
     FCO: ['LGW', 'ORY', 'NCE', 'BER'],
     MXP: ['BCN', 'LGW', 'AMS', 'CDG', 'LIS', 'CTA', 'PMO', 'NAP', 'BRI', 'OLB', 'BDS', 'CAG'],
-    NAP: ['LGW', 'ORY', 'MXP', 'BCN'],
+    NAP: ['LGW', 'ORY', 'MXP', 'BCN', 'CAG', 'PMO', 'BER'],
     CTA: ['MXP', 'NAP', 'LGW'],
     VCE: ['LGW', 'CDG', 'ORY', 'AMS'],
   },
