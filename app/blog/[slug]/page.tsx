@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
-import { ChevronRight, ArrowLeft, ArrowRight, Clock, Calendar, Tag, BadgeCheck, Twitter, Linkedin, Facebook, Link2 } from 'lucide-react'
+import { ChevronRight, ArrowLeft, ArrowRight, Clock, Calendar, Tag, BadgeCheck } from 'lucide-react'
 import { getPostBySlug, getAllPosts, getAllSlugs } from '@/lib/posts'
 import { TocSidebar, type TocItem } from '../_components/toc'
+import { ShareButtons } from '../_components/share-buttons'
 import { BlogCoverImage } from '@/components/blog-cover'
 
 import { SITE_URL as BASE_URL } from '@/lib/site'
@@ -371,18 +372,7 @@ export default async function BlogPostPage({ params }: Props) {
                     </span>
                   ))}
                 </div>
-                <div className="flex items-center gap-2 text-sm" style={{ color: 'rgba(7,37,52,0.7)' }}>
-                  <span className="mr-1">Condividi:</span>
-                  {[Twitter, Linkedin, Facebook, Link2].map((Icon, i) => (
-                    <button
-                      key={i}
-                      className="h-8 w-8 rounded-lg border flex items-center justify-center hover:opacity-70 transition-opacity"
-                      style={{ borderColor: 'rgba(7,37,52,0.15)' }}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                    </button>
-                  ))}
-                </div>
+                <ShareButtons url={`${BASE_URL}/blog/${post.slug}`} title={post.title} />
               </div>
 
               {/* Nota informativa (articoli non firmati) */}
