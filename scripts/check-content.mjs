@@ -44,6 +44,11 @@ for (const file of fs.readdirSync(POSTS).filter((f) => f.endsWith('.mdx'))) {
     avv(`description di ${data.description.length} caratteri, Google la tronca oltre i 160`)
   }
 
+  // GIV non è uno studio legale (linee editoriali, sezione 2)
+  if (/studio\s+legale/i.test(`${JSON.stringify(data)}\n${content}`)) {
+    err('contiene «studio legale», GIV non va presentato come studio legale')
+  }
+
   // Link interni
   for (const m of content.matchAll(/\]\((\/[^)\s]*)\)/g)) {
     const href = m[1]
