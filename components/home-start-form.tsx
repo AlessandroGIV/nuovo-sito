@@ -8,15 +8,15 @@ import { useLanguage } from "@/contexts/language-context"
 
 const COPY = {
   it: {
-    kicker: "{c.kicker}",
+    kicker: "★ calcolo gratuito · 2 minuti",
     title: "Calcola il tuo rimborso",
-    subtitle: "{c.subtitle}",
+    subtitle: "Inserisci la tratta, ti diciamo subito se hai diritto.",
     from: "Aeroporto di partenza",
     fromPh: "es. Roma Fiumicino",
     to: "Aeroporto di arrivo",
     toPh: "es. Milano Linate",
     cta: "Calcola il rimborso",
-    privacy: "{c.privacy}",
+    privacy: "Dati protetti · solo per la tua pratica · GDPR",
   },
   en: {
     kicker: "★ free check · 2 minutes",
