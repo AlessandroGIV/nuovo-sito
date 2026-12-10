@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useState, useMemo } from 'react'
 import { Search, Clock } from 'lucide-react'
-import type { PostFrontmatter, PostCategory } from '@/lib/posts'
+import type { PostMeta, PostCategory } from '@/lib/posts'
 import { BlogCoverImage } from '@/components/blog-cover'
 
 const CATEGORIES: { id: PostCategory | 'tutti'; label: string }[] = [
@@ -32,10 +32,6 @@ const CAT_LABEL: Record<PostCategory, string> = {
   casi:      'Casi reali',
   scioperi:  'Scioperi',
   news:      'News',
-}
-
-function readMin(excerpt: string) {
-  return Math.max(5, Math.round(excerpt.split(/\s+/).length / 3.5))
 }
 
 // ── Category pill ────────────────────────────────────────────
@@ -83,8 +79,8 @@ function PostCover({ variant, slug, ratio = '16/10', src, alt }: { variant: stri
 
 // ── Post card (paper) ────────────────────────────────────────
 
-function PostCard({ post, featured = false }: { post: PostFrontmatter; featured?: boolean }) {
-  const min = readMin(post.excerpt)
+function PostCard({ post, featured = false }: { post: PostMeta; featured?: boolean }) {
+  const min = post.readingMinutes
   const cover = COVER[post.category]
   const dateStr = new Date(post.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -185,7 +181,7 @@ function PostCard({ post, featured = false }: { post: PostFrontmatter; featured?
 // ── Blog list ─────────────────────────────────────────────────
 
 interface Props {
-  posts: PostFrontmatter[]
+  posts: PostMeta[]
 }
 
 export function BlogList({ posts }: Props) {
