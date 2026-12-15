@@ -22,6 +22,7 @@ export default function MultiStepRequestForm() {
   const params = useSearchParams()
   const presetFrom = params.get("from") ?? ""
   const presetTo = params.get("to") ?? ""
+  const presetAirline = params.get("airline") ?? ""
   const { toast } = useToast()
   const { t } = useLanguage()
 
@@ -34,7 +35,7 @@ export default function MultiStepRequestForm() {
   const [to, setTo] = useState(presetTo)
   const [via, setVia] = useState("")
   const [direct, setDirect] = useState<"si" | "no">("si")
-  const [leg1, setLeg1] = useState({ date: "", airline: "", schedDep: "" })
+  const [leg1, setLeg1] = useState({ date: "", airline: presetAirline, schedDep: "" })
   const [leg2, setLeg2] = useState({ date: "", airline: "", schedDep: "" })
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -121,6 +122,14 @@ export default function MultiStepRequestForm() {
     return { ok: Object.keys(errs).length === 0, errs }
   }
 
+  // Eventi GA4 senza dati personali: servono a vedere a quale passo si abbandona il modulo
+  // e quali pagine di atterraggio portano lead (Analytics → Eventi chiave → generate_lead).
+  function track(event: string, params: Record<string, unknown> = {}) {
+    if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+      ;(window as any).gtag("event", event, params)
+    }
+  }
+
   function nextStep() {
     const { ok, errs } = validateStep(currentStep)
     setErrors(errs)
@@ -135,6 +144,7 @@ export default function MultiStepRequestForm() {
     }
 
     if (currentStep < 4) {
+      track("lead_form_step", { step: currentStep + 1, prefilled: Boolean(presetFrom || presetAirline) })
       setCurrentStep(currentStep + 1)
       window.scrollTo({ top: 0, behavior: "smooth" })
     }
@@ -233,7 +243,14 @@ export default function MultiStepRequestForm() {
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
       )
 
-      // 4. Track Google Ads conversion
+      // 4. Lead in GA4 (da segnare come evento chiave) e conversione Google Ads
+      track("generate_lead", {
+        currency: "EUR",
+        value: 1,
+        airline: leg1.airline,
+        direct: direct === "si",
+        prefilled: Boolean(presetFrom || presetAirline),
+      })
       if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
         (window as any).gtag("event", "conversion", {
           send_to: "AW-17322484652/nuZvCKiXrbAbEKzHgMRA",

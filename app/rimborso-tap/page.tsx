@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  // Landing senza impressioni organiche (GSC, 3 mesi al 28/11): fuori dall'indice per non
+  // competere con /compagnie-aeree/{compagnia}. Resta online per campagne e link diretti.
+  robots: { index: false, follow: true },
   title: 'Rimborso Volo TAP Air Portugal Cancellato | Fino a €600 – Giustizia In Volo',
   description:
     'TAP Air Portugal ha cancellato o ritardato il tuo volo? Puoi avere diritto fino a 600 € (art. 7 Reg. CE 261/2004). Nessun costo anticipato.',

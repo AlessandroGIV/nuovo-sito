@@ -5,6 +5,8 @@ export interface Airline {
   paese: string
   tipo: 'low-cost' | 'tradizionale'
   rimborsoSlug?: string
+  /** Avviso mostrato in cima alle pagine della compagnia (es. vettore che non opera più nell'UE) */
+  avviso?: string
 }
 
 export const airlines: Airline[] = [
@@ -52,7 +54,7 @@ export const airlines: Airline[] = [
   { slug: 'tunisair', name: 'Tunisair', iata: 'TU', paese: 'Tunisia', tipo: 'tradizionale' },
   { slug: 'egyptair', name: 'EgyptAir', iata: 'MS', paese: 'Egitto', tipo: 'tradizionale' },
   { slug: 'ethiopian', name: 'Ethiopian Airlines', iata: 'ET', paese: 'Etiopia', tipo: 'tradizionale' },
-  { slug: 'aeroflot', name: 'Aeroflot', iata: 'SU', paese: 'Russia', tipo: 'tradizionale' },
+  { slug: 'aeroflot', name: 'Aeroflot', iata: 'SU', paese: 'Russia', tipo: 'tradizionale', avviso: "Dal 2022 Aeroflot non opera voli da e per gli aeroporti dell'Unione europea, chiusi ai vettori russi. Il Reg. CE 261/2004 può riguardare solo voli Aeroflot partiti da un aeroporto dell'Unione prima di quella data, nei limiti dei termini per agire." },
 ]
 
 export function getAirline(slug: string): Airline | undefined {
@@ -78,7 +80,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       `Volo ${n} cancellato o in ritardo? Hai diritto a un risarcimento fino a €600 ai sensi del Reg. CE 261/2004. Nessun anticipo richiesto.`,
     h1: (n) => `Risarcimento volo ${n}: come ottenere fino a €600`,
     intro: (n) =>
-      `Se il tuo volo ${n} è stato cancellato o è arrivato in ritardo di oltre 3 ore, hai diritto a un risarcimento fino a €600 per passeggero in base al Regolamento CE 261/2004. Giustizia In Volo gestisce tutto gratuitamente: paghiamo solo se otteniamo il rimborso.`,
+      `Se il tuo volo ${n} è stato cancellato o è arrivato in ritardo di oltre 3 ore, puoi avere diritto a una compensazione fino a €600 per passeggero (art. 7 Reg. CE 261/2004). Giustizia In Volo non chiede anticipi: tratteniamo una quota solo sull'importo effettivamente ottenuto.`,
     faqs: (n) => [
       {
         q: `A quanto ammonta il risarcimento per un volo ${n} cancellato?`,
@@ -94,19 +96,19 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `Il mio volo ${n} era in codeshare. Ho diritto al risarcimento?`,
-        a: `Sì, se il volo operativo era di ${n} o di un vettore europeo, il Reg. CE 261/2004 si applica.`,
+        a: `Conta il vettore che ha operato il volo, non quello che ha venduto il biglietto. Il Reg. CE 261/2004 si applica a tutti i voli in partenza da un aeroporto dell'Unione e ai voli in arrivo nell'Unione da un Paese terzo se operati da un vettore comunitario (art. 3, par. 1).`,
       },
     ],
   },
   {
     slug: 'bagagli',
     label: 'Bagagli',
-    title: (n) => `Bagaglio ${n} Smarrito o Danneggiato | Rimborso – Giustizia In Volo`,
+    title: (n) => `Bagaglio ${n} smarrito o danneggiato: PIR, reclamo e rimborso | Giustizia In Volo`,
     description: (n) =>
-      `${n} ha perso, danneggiato o ritardato il tuo bagaglio? Scopri i tuoi diritti e come ottenere il risarcimento fino a €1.600.`,
+      `${n} ha perso, danneggiato o ritardato il tuo bagaglio? Cosa fare subito, il modulo PIR, i termini per il reclamo e come ottenere il risarcimento.`,
     h1: (n) => `Bagaglio ${n}: cosa fare se è perso, danneggiato o in ritardo`,
     intro: (n) =>
-      `Se ${n} ha perso, danneggiato o consegnato in ritardo il tuo bagaglio, hai diritto a un risarcimento fino a circa 1.400 DSP (circa €1.600) ai sensi della Convenzione di Montreal. La prima cosa da fare è compilare il modulo PIR (Property Irregularity Report) in aeroporto prima di lasciare il terminal.`,
+      `Se ${n} ha perso, danneggiato o consegnato in ritardo il tuo bagaglio, puoi avere diritto a un risarcimento entro il massimale previsto dalla Convenzione di Montreal (art. 22). La prima cosa da fare è compilare il modulo PIR (Property Irregularity Report) in aeroporto prima di lasciare il terminal.`,
     faqs: (n) => [
       {
         q: `${n} ha perso il mio bagaglio: cosa devo fare subito?`,
@@ -118,7 +120,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `Qual è il risarcimento massimo per un bagaglio perso da ${n}?`,
-        a: `La Convenzione di Montreal prevede un massimale di circa 1.400 DSP, equivalenti a circa €1.600.`,
+        a: `La Convenzione di Montreal fissa un massimale per passeggero espresso in diritti speciali di prelievo (art. 22), rivisto periodicamente. L'importo dipende dal danno che riesci a documentare.`,
       },
       {
         q: `Posso richiedere rimborso per i beni acquistati d'urgenza mentre aspettavo il bagaglio?`,
@@ -162,11 +164,11 @@ export const airlineSubpages: AirlineSubpage[] = [
       `Cerchi i contatti di ${n} per un rimborso? Scopri come contattare la compagnia e perché affidarti a Giustizia In Volo è più efficace.`,
     h1: (n) => `Contatti ${n}: come richiedere rimborso o assistenza`,
     intro: (n) =>
-      `Contattare direttamente ${n} per ottenere un rimborso può richiedere settimane o mesi senza risultato. Le compagnie aeree spesso ignorano le richieste individuali o offrono voucher inferiori al dovuto. Giustizia In Volo agisce per tuo conto con strumenti legali.`,
+      `Puoi chiedere il rimborso direttamente a ${n}. Se la compagnia non risponde, offre un voucher al posto del denaro o respinge la richiesta, Giustizia In Volo può agire per tuo conto.`,
     faqs: (n) => [
       {
         q: `Come posso contattare ${n} per un rimborso?`,
-        a: `Puoi usare il sito ufficiale di ${n} o il loro servizio clienti. Tuttavia, i tempi medi di risposta superano spesso i 30 giorni.`,
+        a: `Puoi usare il modulo reclami sul sito ufficiale di ${n} o il suo servizio clienti. Conserva una copia della richiesta e la data di invio.`,
       },
       {
         q: `${n} non risponde alla mia richiesta di rimborso. Cosa posso fare?`,
@@ -178,7 +180,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `Perché affidarmi a Giustizia In Volo invece di contattare ${n} da solo?`,
-        a: `Le richieste inviate da uno studio legale hanno una probabilità di successo molto più alta. E non paghi nulla se non otteniamo il rimborso.`,
+        a: `Ci occupiamo noi della richiesta e, se serve, dell'azione davanti al giudice. Non chiediamo anticipi: tratteniamo una quota solo sull'importo effettivamente ottenuto.`,
       },
     ],
   },
@@ -202,7 +204,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `${n} dice che il ritardo è dovuto a maltempo. Ho diritto al risarcimento?`,
-        a: `Il maltempo straordinario è una "circostanza eccezionale". Tuttavia ${n} deve dimostrarlo. Spesso le compagnie usano questa scusa in modo improprio.`,
+        a: `Condizioni meteorologiche incompatibili con il volo possono costituire una circostanza eccezionale (considerando 14 Reg. CE 261/2004). L'onere di provarla, e di provare di aver adottato tutte le misure ragionevoli, spetta a ${n} (art. 5, par. 3).`,
       },
       {
         q: `Posso richiedere il risarcimento per un volo ${n} di anni fa?`,
@@ -217,7 +219,7 @@ export const airlineSubpages: AirlineSubpage[] = [
   {
     slug: 'tracking-volo',
     label: 'Tracking Volo',
-    title: (n) => `Tracking Volo ${n} | Monitora il Tuo Volo – Giustizia In Volo`,
+    title: (n) => `Volo ${n} in ritardo? Stato del volo e rimborso | Giustizia In Volo`,
     description: (n) =>
       `Monitora in tempo reale il tuo volo ${n}. Scopri ritardi e cancellazioni e richiedi subito il rimborso se hai subito un disservizio.`,
     h1: (n) => `Tracking volo ${n}: monitora ritardi e cancellazioni`,
@@ -238,7 +240,7 @@ export const airlineSubpages: AirlineSubpage[] = [
       },
       {
         q: `${n} ha cambiato il mio volo all'ultimo momento. È considerato cancellazione?`,
-        a: `Se la modifica supera le 3 ore sull'orario di arrivo, viene trattata come cancellazione e ti dà diritto al risarcimento.`,
+        a: `Dipende da quanto è cambiato l'orario e da quando te l'hanno comunicato. In alcuni casi la modifica equivale a una cancellazione (art. 5 Reg. CE 261/2004). Inviaci i dati del volo e lo verifichiamo.`,
       },
     ],
   },
