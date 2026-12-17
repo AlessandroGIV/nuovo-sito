@@ -338,6 +338,34 @@ export const fonti = {
     stato: 'lexroom',
     verificataIl: '2026-11-27',
   },
+  sataC308: {
+    id: 'sataC308',
+    tipo: 'cgue',
+    estremi: 'Corte di giustizia UE, Ottava Sezione, 7 luglio 2022, causa C-308/21, SATA International – Azores Airlines',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
+  finnairC832: {
+    id: 'finnairC832',
+    tipo: 'cgue',
+    estremi: 'Corte di giustizia UE, Ottava Sezione, 12 marzo 2020, causa C-832/18, Finnair',
+    stato: 'lexroom',
+    verificataIl: '2026-11-26',
+  },
+  tribCatania1301: {
+    id: 'tribCatania1301',
+    tipo: 'merito',
+    estremi: 'Tribunale di Catania, sez. IV, 22 marzo 2023 n. 1301',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
+  tribBusto904: {
+    id: 'tribBusto904',
+    tipo: 'merito',
+    estremi: 'Tribunale di Busto Arsizio, sez. III, sentenza n. 904/2019, pubblicata l\'11 giugno 2019',
+    stato: 'lexroom',
+    verificataIl: '2026-11-26',
+  },
 } as const satisfies Record<string, Fonte>
 
 export type FonteId = keyof typeof fonti
