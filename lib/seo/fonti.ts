@@ -366,6 +366,20 @@ export const fonti = {
     stato: 'lexroom',
     verificataIl: '2026-11-26',
   },
+  tribLamezia490: {
+    id: 'tribLamezia490',
+    tipo: 'merito',
+    estremi: 'Tribunale di Lamezia Terme, 23 aprile 2026 n. 490',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
+  tribNapoli7170: {
+    id: 'tribNapoli7170',
+    tipo: 'merito',
+    estremi: 'Tribunale di Napoli, 16 luglio 2025 n. 7170',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
 } as const satisfies Record<string, Fonte>
 
 export type FonteId = keyof typeof fonti
