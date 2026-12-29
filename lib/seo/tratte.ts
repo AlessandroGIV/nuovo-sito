@@ -38,16 +38,22 @@ export const VERIFICA_TRATTE = {
  *             per Catania e Venezia (vettori per destinazione, nessuna nota stagionale, voli nel mese corrente maggiori di zero),
  *             copie del 19 e 20.12.2026; flightsfrom.com come confronto parziale. Wikipedia e Flightera non lette (richiesta di
  *             lettura non approvata in tempo): manca il secondo riscontro.
+ * 29.12.2026  ricontrollate tutte le tratte in partenza da BRI e BLQ (42, 41 confermate con lo stesso vettore). Tolta Ryanair BRI → ATH,
+ *             che nella pagina di Bari risulta con 0 voli nel mese corrente (collegamento sospeso d'inverno). Aggiunte 15 tratte:
+ *             Ryanair BRI → BUD, TIA; Ryanair BLQ → BUD, KRK, WAW, WRO, CRL, BVA, MLA, OPO, BER, CGN, CPH, TIA; Wizz Air BLQ → WAW.
+ *             Fonte le pagine «flights from» di flightconnections.com per Bari e Bologna (vettori per destinazione, nessuna nota
+ *             stagionale, voli nel mese corrente maggiori di zero), copie del 25 e 27.12.2026. Flightera e flightsfrom.com non
+ *             lette (richiesta non approvata in tempo / errore del sito): manca il secondo riscontro.
  */
 const LOTTO: Record<string, Record<string, string[]>> = {
   ryanair: {
-    BRI: ['AGP', 'MAD', 'STN', 'CRL', 'BGY', 'MXP', 'BLQ', 'FCO', 'TRN', 'VCE', 'CTA', 'PMO', 'CAG', 'PSA', 'VRN', 'GOA', 'VIE', 'ATH'],
+    BRI: ['AGP', 'MAD', 'STN', 'CRL', 'BGY', 'MXP', 'BLQ', 'FCO', 'TRN', 'VCE', 'CTA', 'PMO', 'CAG', 'PSA', 'VRN', 'GOA', 'VIE', 'BUD', 'TIA'],
     FCO: ['BCN', 'MAD', 'AGP', 'SVQ', 'LIS', 'DUB', 'CTA', 'PMO', 'BRI', 'TFS', 'BDS', 'TPS', 'BER', 'VIE', 'ATH'],
     MXP: ['BCN', 'MAD', 'CTA', 'PMO', 'BRI', 'NAP', 'STN', 'DUB', 'CAG', 'PSR', 'REG', 'SUF'],
     BGY: ['BCN', 'MAD', 'AGP', 'LIS', 'STN', 'DUB', 'CRL', 'CTA', 'PMO', 'BRI', 'NAP', 'CAG', 'BDS', 'SUF', 'TPS', 'REG', 'PSR', 'VIE', 'BUD', 'VLC', 'OPO'],
     NAP: ['BCN', 'STN', 'DUB', 'BGY', 'MXP', 'VCE', 'CTA', 'PMO', 'TRN', 'GOA', 'CAG'],
     CTA: ['FCO', 'MXP', 'BGY', 'BLQ', 'VCE', 'TRN', 'PSA', 'NAP', 'STN', 'GOA', 'PSR', 'CAG', 'MLA', 'KRK', 'VIE'],
-    BLQ: ['BCN', 'MAD', 'AGP', 'STN', 'DUB', 'CTA', 'PMO', 'BRI', 'CAG', 'BDS', 'SUF', 'OLB', 'LIS', 'VIE', 'ATH'],
+    BLQ: ['BCN', 'MAD', 'AGP', 'STN', 'DUB', 'CTA', 'PMO', 'BRI', 'CAG', 'BDS', 'SUF', 'OLB', 'LIS', 'VIE', 'ATH', 'BUD', 'KRK', 'WAW', 'WRO', 'CRL', 'BVA', 'MLA', 'OPO', 'BER', 'CGN', 'CPH', 'TIA'],
     VCE: ['BCN', 'STN', 'DUB', 'CTA', 'PMO', 'NAP', 'BDS', 'SUF', 'REG', 'CAG', 'MAD', 'LIS'],
   },
   easyjet: {
@@ -65,7 +71,7 @@ const LOTTO: Record<string, Record<string, string[]>> = {
     BGY: ['OTP', 'TIA'],
     NAP: ['BUD', 'TIA'],
     CTA: ['BLQ', 'MXP', 'VCE', 'BUD'],
-    BLQ: ['CTA', 'TIA', 'OTP'],
+    BLQ: ['CTA', 'TIA', 'OTP', 'WAW'],
     VCE: ['CTA', 'NAP', 'LTN'],
   },
   vueling: {
