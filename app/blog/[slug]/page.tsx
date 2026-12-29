@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
-import { ChevronRight, ArrowLeft, ArrowRight, Clock, Calendar, Tag, BadgeCheck, Twitter, Linkedin, Facebook, Link2 } from 'lucide-react'
+import { ChevronRight, ArrowLeft, ArrowRight, Clock, Calendar, Tag, BadgeCheck } from 'lucide-react'
 import { getPostBySlug, getAllPosts, getAllSlugs } from '@/lib/posts'
 import { TocSidebar, type TocItem } from '../_components/toc'
+import { ShareButtons } from '../_components/share-buttons'
+import { BlogCoverImage } from '@/components/blog-cover'
 
 import { SITE_URL as BASE_URL } from '@/lib/site'
 
@@ -47,7 +49,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${BASE_URL}/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.date,
+      ...(post.cover ? { images: [{ url: `${BASE_URL}${post.cover}`, width: 1280, height: 720, alt: post.coverAlt ?? post.title }] } : {}),
     },
+    ...(post.cover ? { twitter: { card: 'summary_large_image', images: [`${BASE_URL}${post.cover}`] } } : {}),
     keywords: post.keywords,
   }
 }
@@ -129,9 +133,13 @@ function RelatedCard({ post }: { post: import('@/lib/posts').PostFrontmatter }) 
         style={{ borderRadius: '1rem', padding: '1rem', background: '#FFFFFF', boxShadow: '0 1px 0 rgba(7,37,52,0.04), 0 6px 20px rgba(7,37,52,0.10)' }}
       >
         <div className={`${cover} relative overflow-hidden rounded-xl`} style={{ aspectRatio: '16/10' }}>
-          <span className="absolute bottom-2 left-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-            {post.slug.slice(0, 24)}
-          </span>
+          {post.cover ? (
+            <BlogCoverImage src={post.cover} alt={post.coverAlt} />
+          ) : (
+            <span className="absolute bottom-2 left-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+              {post.slug.slice(0, 24)}
+            </span>
+          )}
         </div>
         <div className="flex items-center gap-2 text-xs">
           <span className="font-mono uppercase tracking-[0.16em]" style={{ color: '#B07D00' }}>
@@ -185,6 +193,7 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    ...(post.cover ? { image: `${BASE_URL}${post.cover}` } : {}),
     publisher: { '@type': 'Organization', name: 'Giustizia In Volo', url: BASE_URL },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/blog/${post.slug}` },
   }
@@ -252,18 +261,6 @@ export default async function BlogPostPage({ params }: Props) {
 
               {/* Meta row */}
               <div className="mt-7 flex flex-wrap items-center gap-5 text-sm">
-                {/* Author avatar */}
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full flex items-center justify-center font-bold shrink-0"
-                       style={{ background: 'rgba(255,195,0,0.15)', border: '1px solid rgba(255,195,0,0.35)', color: '#FFC300' }}>
-                    G
-                  </div>
-                  <div>
-                    <div className="text-white font-medium">Studio Legale GIV</div>
-                    <div className="text-white/50 font-mono text-xs">Team rimborsi</div>
-                  </div>
-                </div>
-                <span className="h-6 w-px bg-white/15 hidden md:block" />
                 <span className="inline-flex items-center gap-1.5 text-white/65">
                   <Calendar className="h-4 w-4 text-[#FFC300]" />
                   {dateStr}
@@ -278,9 +275,13 @@ export default async function BlogPostPage({ params }: Props) {
             {/* Cover */}
             <div>
               <div className={`${cover} relative overflow-hidden rounded-xl`} style={{ aspectRatio: '16/9' }}>
-                <span className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-                  {post.slug.slice(0, 28)}
-                </span>
+                {post.cover ? (
+                  <BlogCoverImage src={post.cover} alt={post.coverAlt} priority />
+                ) : (
+                  <span className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+                    {post.slug.slice(0, 28)}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -371,38 +372,14 @@ export default async function BlogPostPage({ params }: Props) {
                     </span>
                   ))}
                 </div>
-                <div className="flex items-center gap-2 text-sm" style={{ color: 'rgba(7,37,52,0.7)' }}>
-                  <span className="mr-1">Condividi:</span>
-                  {[Twitter, Linkedin, Facebook, Link2].map((Icon, i) => (
-                    <button
-                      key={i}
-                      className="h-8 w-8 rounded-lg border flex items-center justify-center hover:opacity-70 transition-opacity"
-                      style={{ borderColor: 'rgba(7,37,52,0.15)' }}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                    </button>
-                  ))}
-                </div>
+                <ShareButtons url={`${BASE_URL}/blog/${post.slug}`} title={post.title} />
               </div>
 
-              {/* Author box */}
-              <div className="mt-10 rounded-2xl p-6 flex gap-5 items-start" style={{ background: '#F6F4EF' }}>
-                <div
-                  className="h-14 w-14 shrink-0 rounded-full flex items-center justify-center font-bold text-xl"
-                  style={{ background: '#FFF4CC', border: '1px solid #F0CE5C', color: '#8A6A00' }}
-                >
-                  G
-                </div>
-                <div>
-                  <div className="text-xs font-mono uppercase tracking-[0.16em]" style={{ color: 'rgba(7,37,52,0.55)' }}>
-                    Scritto da
-                  </div>
-                  <div className="mt-1 text-lg font-bold" style={{ color: '#072534' }}>Studio Legale GIV</div>
-                  <div className="text-sm" style={{ color: 'rgba(7,37,52,0.6)' }}>Team rimborsi, diritto aeronautico</div>
-                  <p className="mt-3 text-[15px] leading-relaxed" style={{ color: 'rgba(7,37,52,0.8)' }}>
-                    Gli articoli del blog si fondano sul Regolamento CE 261/2004 e sulla giurisprudenza citata nel testo. Hanno scopo informativo e non sostituiscono la valutazione del caso concreto.
-                  </p>
-                </div>
+              {/* Nota informativa (articoli non firmati) */}
+              <div className="mt-10 rounded-2xl p-6" style={{ background: '#F6F4EF' }}>
+                <p className="text-[15px] leading-relaxed" style={{ color: 'rgba(7,37,52,0.8)' }}>
+                  Gli articoli del blog si fondano sul Regolamento CE 261/2004 e sulla giurisprudenza citata nel testo. Hanno scopo informativo e non sostituiscono la valutazione del caso concreto.
+                </p>
               </div>
             </article>
 

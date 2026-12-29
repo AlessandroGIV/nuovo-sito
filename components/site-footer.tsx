@@ -8,18 +8,21 @@ import { ManageCookiesButton } from "@/components/cookie/ManageCookiesButton"
 
 export function SiteFooter() {
   const pathname = usePathname()
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const en = language === "en"
   const isHome = pathname === "/"
   const hideCta = pathname === "/richiesta" || pathname === "/chi-siamo" || pathname === "/compenso" // niente CTA in queste pagine
   // Pagine per le agenzie e gestione: l'invito rivolto ai passeggeri non c'entra
   const isAgencyPage = pathname === "/agenzie" || pathname.startsWith("/agenzie/")
+  // Blog: gli articoli chiudono già con il proprio invito verso /richiesta, il riquadro sarebbe una ripetizione
+  const isBlog = pathname === "/blog" || pathname.startsWith("/blog/")
   const isReservedArea = pathname.startsWith("/agenzie/area") || pathname.startsWith("/gestione")
 
   if (isReservedArea) return null
 
   return (
     <footer className="border-t border-white/10 bg-[#072534] text-white">
-      {!isAgencyPage && (
+      {!isAgencyPage && !isBlog && (
       <section className="container mx-auto px-4 py-12 text-center">
         <h3 className="text-3xl md:text-4xl font-extrabold text-[#FFC300]">{t('ctaTitle')}</h3>
         <p className="mt-3 text-white/80 max-w-2xl mx-auto">
@@ -72,7 +75,7 @@ export function SiteFooter() {
               <Link href="/faq">{t('faq')}</Link>
             </li>
             <li>
-              <Link href="/agenzie">Agenzie di viaggio</Link>
+              <Link href="/agenzie">{en ? "Travel agencies" : "Agenzie di viaggio"}</Link>
             </li>
           </ul>
         </div>
@@ -93,13 +96,13 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10 py-6 text-center text-white/70 text-sm">
-        © 2025 GiustiziaInVolo - Attività legale regolarmente esercitata ·{" "}
+        © 2025 GiustiziaInVolo - {en ? "Legal services lawfully provided" : "Attività legale regolarmente esercitata"} ·{" "}
         <Link href="/privacy" className="underline">
           Privacy Policy
         </Link>{" "}
         ·{" "}
         <Link href="/termini" className="underline">
-          Termini e Condizioni
+          {en ? "Terms and Conditions" : "Termini e Condizioni"}
         </Link>{" "}
         ·{" "}
         <Link href="/cookie" className="underline">

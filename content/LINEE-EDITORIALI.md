@@ -21,6 +21,8 @@ Regole per chi scrive o aggiorna contenuti del sito, persone e agenti automatici
 - Sui termini per agire si riporta il quadro di `lib/seo/disservizi.ts` (sezione «Entro quando agire»). Non si scrive «3 anni».
 - Dove la giurisprudenza è divisa lo si dice.
 - Nessun giudizio sui vettori che non sia sorretto da una fonte.
+- GIV non è uno studio legale. Non si scrive mai «studio legale», «Studio Legale GIV» né il nome dello studio o dei professionisti che seguono le pratiche.
+- Gli articoli sono anonimi, senza firma né autore.
 
 ## 3. Articoli del blog
 
@@ -31,6 +33,16 @@ Regole per chi scrive o aggiorna contenuti del sito, persone e agenti automatici
 - Almeno due link interni verso pagine esistenti (`/voli/...`, `/compagnie-aeree/...`, `/ec261/...`, altri articoli) e un invito finale verso `/richiesta`.
 - Lunghezza tra 900 e 1.800 parole. Meglio un articolo corto e fondato che uno lungo e generico.
 - Prima di aprire la PR si esegue `npm run check`.
+
+### Copertina
+
+- Ogni articolo ha una copertina generata con IA, gratis, con gli spazi FLUX di Hugging Face.
+- Nel frontmatter si scrivono `coverPrompt` (la scena in inglese, lo stile lo aggiunge lo script) e `coverAlt` (descrizione breve in italiano di ciò che si vede).
+- Alla PR la GitHub Action `copertine` esegue `scripts/genera-copertina.py`, salva l'immagine in `public/blog/<slug>.webp` (1280×720, sotto i 400 KB) e aggiunge `cover` al frontmatter con un commit sul branch. Serve il secret `HF_TOKEN` del repository.
+- Per rigenerarla con un'altra inquadratura si cambia `coverPrompt` e si cancella il file, oppure si esegue in locale `python3 scripts/genera-copertina.py <slug> <seed>`.
+- Soggetto legato al tema (gate, terminal, pista, bagagli, aereo generico). Vietati loghi, livree o nomi di compagnie reali, marchi, testo nell'immagine, volti riconoscibili e scene che facciano pensare a un caso reale.
+- Chi scrive guarda l'immagine prima di proporla. Se ha scritte, anche finte, loghi o difetti evidenti la si rigenera. Le fiancate degli aerei in primo piano tendono a riempirsi di scritte inventate, meglio aerei lontani, in controluce o visti di fronte.
+- Se la generazione non riesce l'articolo non si blocca. Si pubblica senza copertina e lo si dice ad Alessandro.
 
 ## 4. Pagine tratta
 

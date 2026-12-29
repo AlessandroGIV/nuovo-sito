@@ -44,6 +44,11 @@ for (const file of fs.readdirSync(POSTS).filter((f) => f.endsWith('.mdx'))) {
     avv(`description di ${data.description.length} caratteri, Google la tronca oltre i 160`)
   }
 
+  // GIV non è uno studio legale (linee editoriali, sezione 2)
+  if (/studio\s+legale/i.test(`${JSON.stringify(data)}\n${content}`)) {
+    err('contiene «studio legale», GIV non va presentato come studio legale')
+  }
+
   // Link interni
   for (const m of content.matchAll(/\]\((\/[^)\s]*)\)/g)) {
     const href = m[1]
@@ -69,6 +74,20 @@ for (const file of fs.readdirSync(POSTS).filter((f) => f.endsWith('.mdx'))) {
   // Articoli nuovi: sezione Fonti obbligatoria (i due articoli storici ne sono privi e vanno rivisti)
   if (data.date && new Date(data.date) >= new Date('2026-11-16') && !/^##\s+Fonti\b/m.test(content)) {
     err('manca la sezione "## Fonti" richiesta dalle linee editoriali')
+  }
+
+  // Copertina: public/blog/<slug>.webp indicata con `cover` e `coverAlt`
+  if (data.cover) {
+    const file = path.join(ROOT, 'public', String(data.cover).replace(/^\//, ''))
+    if (!String(data.cover).startsWith('/blog/')) err(`la copertina deve stare in public/blog, trovato ${data.cover}`)
+    else if (!fs.existsSync(file)) err(`copertina non trovata in public${data.cover}`)
+    else if (fs.statSync(file).size > 400 * 1024) avv(`copertina di ${Math.round(fs.statSync(file).size / 1024)} KB, meglio sotto i 400 KB`)
+    if (!data.coverAlt) err('copertina senza "coverAlt"')
+  } else if (data.coverPrompt) {
+    avv('copertina in attesa di generazione (la crea la GitHub Action "copertine")')
+    if (!data.coverAlt) err('"coverPrompt" senza "coverAlt"')
+  } else {
+    avv('articolo senza copertina, richiesta dalle linee editoriali')
   }
 
   // JSX non chiuso o caratteri che fanno fallire la compilazione MDX
