@@ -5,7 +5,8 @@
 import type React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LogOut, Plane } from 'lucide-react'
+import { LogOut } from 'lucide-react'
+import { Logo } from '@/components/logo'
 import { cn } from '@/lib/utils'
 
 export type NavItem = { href: string; label: string; exact?: boolean; badge?: number }
@@ -28,9 +29,8 @@ export function PortalHeader({
     <header className="bg-[#072534] text-white">
       <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <Link href="/" className="flex flex-shrink-0 items-center gap-2 font-extrabold text-[#FFC300]">
-            <Plane className="h-5 w-5" />
-            <span className="hidden text-lg sm:inline">GiustiziaInVolo</span>
+          <Link href="/" className="flex flex-shrink-0 items-center text-white">
+            <Logo className="h-8 w-auto" />
           </Link>
           <span className="h-5 w-px flex-shrink-0 bg-white/20" aria-hidden="true" />
           <span className="truncate text-[14px] font-semibold text-white/85">{area}</span>
