@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { airlines, airlineSubpages, getAirline } from '@/lib/airlines-data'
 import { titoloTratta, tratteDelVettore } from '@/lib/seo/tratte'
+import { richiestaHref } from '@/lib/richiesta-link'
 
 interface Props {
   params: Promise<{ compagnia: string }>
@@ -37,6 +38,14 @@ export default async function CompagniaPage({ params }: Props) {
 
   return (
     <main className="bg-[#072534] text-white">
+      {airline.avviso && (
+        <div className="container mx-auto px-4 pt-6">
+          <p role="note" className="mx-auto max-w-3xl rounded-lg border border-[#FFC300]/60 bg-[#FFC300]/10 px-4 py-3 text-white/90">
+            {airline.avviso}
+          </p>
+        </div>
+      )}
+
       {/* Hero */}
       <section className="container mx-auto px-4 py-16 text-center">
         <p className="text-white/60 text-sm mb-3 uppercase tracking-widest">
@@ -46,10 +55,10 @@ export default async function CompagniaPage({ params }: Props) {
           Rimborso volo {airline.name}: fino a €600 se hai subito un disservizio
         </h1>
         <p className="mt-5 text-white/85 max-w-2xl mx-auto text-lg">
-          Il Regolamento CE 261/2004 obbliga {airline.name} a risarcirti per voli cancellati, in ritardo di oltre 3 ore o con imbarco negato. Nessun anticipo, nessuna burocrazia.
+          Se {airline.name} ha cancellato il volo, è arrivata con oltre 3 ore di ritardo o ti ha negato l&apos;imbarco, puoi avere diritto a una compensazione (art. 7 Reg. CE 261/2004). Nessun anticipo, nessuna burocrazia.
         </p>
         <Link
-          href="/richiesta"
+          href={richiestaHref({ airline: airline.name })}
           className="mt-8 inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
         >
           Richiedi il rimborso — è gratis
@@ -164,7 +173,7 @@ export default async function CompagniaPage({ params }: Props) {
           I termini per agire nei confronti di {airline.name} sono brevi. Invia la richiesta il prima possibile.
         </p>
         <Link
-          href="/richiesta"
+          href={richiestaHref({ airline: airline.name })}
           className="inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
         >
           Inizia la tua richiesta — nessun costo

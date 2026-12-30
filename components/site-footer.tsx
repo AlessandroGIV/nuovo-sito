@@ -48,7 +48,7 @@ export function SiteFooter() {
       </section>
       )}
 
-      <div className="container mx-auto grid gap-8 px-4 py-10 md:grid-cols-3">
+      <div className="container mx-auto grid gap-8 px-4 py-10 md:grid-cols-4">
         <div>
           <Logo conNome className="h-auto w-[210px] text-white" />
           <p className="mt-5 text-white/80">
@@ -74,6 +74,24 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/agenzie">{en ? "Travel agencies" : "Agenzie di viaggio"}</Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="font-semibold mb-3 text-white">{en ? "Refunds" : "Rimborsi"}</h4>
+          <ul className="space-y-2 text-white/80">
+            <li>
+              <Link href="/compagnie-aeree">{en ? "By airline" : "Per compagnia aerea"}</Link>
+            </li>
+            <li>
+              <Link href="/voli">{en ? "By route" : "Per tratta"}</Link>
+            </li>
+            <li>
+              <Link href="/aeroporti">{en ? "By airport" : "Per aeroporto"}</Link>
+            </li>
+            <li>
+              <Link href="/ec261">{en ? "Passenger rights" : "Diritti dei passeggeri"}</Link>
             </li>
           </ul>
         </div>

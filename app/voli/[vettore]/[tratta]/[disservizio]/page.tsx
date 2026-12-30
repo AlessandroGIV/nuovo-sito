@@ -7,6 +7,7 @@ import { contenuto, DISSERVIZI, isDisservizio, migliaia } from '@/lib/seo/disser
 import { getTratta, titoloTratta, tratte, VERIFICA_TRATTE, type Tratta } from '@/lib/seo/tratte'
 
 import { SITE_URL as BASE_URL } from '@/lib/site'
+import { campoAeroporto, richiestaHref } from '@/lib/richiesta-link'
 
 interface Props {
   params: Promise<{ vettore: string; tratta: string; disservizio: string }>
@@ -151,7 +152,7 @@ export default async function PaginaTratta({ params }: Props) {
         </h1>
         <p className="mt-5 text-white/85 max-w-2xl mx-auto text-lg">{c.intro}</p>
         <Link
-          href="/richiesta"
+          href={richiestaHref({ from: campoAeroporto(t.da.nome, t.da.iata), to: campoAeroporto(t.a.nome, t.a.iata), airline: t.vettoreNome })}
           className="mt-8 inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
         >
           Verifica gratis il tuo volo
@@ -303,7 +304,7 @@ export default async function PaginaTratta({ params }: Props) {
             Inviaci i dati del volo. Controlliamo senza costi se la compensazione ti spetta e ti diciamo come procedere.
           </p>
           <Link
-            href="/richiesta"
+            href={richiestaHref({ from: campoAeroporto(t.da.nome, t.da.iata), to: campoAeroporto(t.a.nome, t.a.iata), airline: t.vettoreNome })}
             className="inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
           >
             Inizia la richiesta

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { airlines, airlineSubpages, getAirline, getSubpage } from '@/lib/airlines-data'
+import { richiestaHref } from '@/lib/richiesta-link'
 
 interface Props {
   params: Promise<{ compagnia: string; sottopagina: string }>
@@ -43,6 +44,8 @@ export default async function SottopaginaCompagniaPage({ params }: Props) {
         <nav className="text-sm text-white/50 flex gap-2 flex-wrap">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <span>/</span>
+          <Link href="/compagnie-aeree" className="hover:text-white transition-colors">Compagnie aeree</Link>
+          <span>/</span>
           <Link href={`/compagnie-aeree/${compagnia}`} className="hover:text-white transition-colors">
             {airline.name}
           </Link>
@@ -50,6 +53,14 @@ export default async function SottopaginaCompagniaPage({ params }: Props) {
           <span className="text-white/80">{subpage.label}</span>
         </nav>
       </div>
+
+      {airline.avviso && (
+        <div className="container mx-auto px-4 pt-6">
+          <p role="note" className="mx-auto max-w-3xl rounded-lg border border-[#FFC300]/60 bg-[#FFC300]/10 px-4 py-3 text-white/90">
+            {airline.avviso}
+          </p>
+        </div>
+      )}
 
       {/* Hero */}
       <section className="container mx-auto px-4 py-12 text-center">
@@ -60,7 +71,7 @@ export default async function SottopaginaCompagniaPage({ params }: Props) {
           {subpage.intro(airline.name)}
         </p>
         <Link
-          href="/richiesta"
+          href={richiestaHref({ airline: airline.name })}
           className="mt-8 inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
         >
           Richiedi il rimborso — è gratis
@@ -113,7 +124,7 @@ export default async function SottopaginaCompagniaPage({ params }: Props) {
             Nessun costo anticipato. Paghiamo solo se otteniamo il risarcimento per te.
           </p>
           <Link
-            href="/richiesta"
+            href={richiestaHref({ airline: airline.name })}
             className="inline-block rounded-full bg-[#FFC300] px-8 py-4 text-[#072534] font-bold text-lg hover:bg-yellow-400 transition-colors"
           >
             Inizia ora — nessun rischio

@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  // Landing senza impressioni organiche (GSC, 3 mesi al 28/11): fuori dall'indice per non
+  // competere con /compagnie-aeree/{compagnia}. Resta online per campagne e link diretti.
+  robots: { index: false, follow: true },
   title: 'Rimborso Volo Volotea Cancellato | Fino a €600 – Giustizia In Volo',
   description:
     'Volotea ha cancellato o ritardato il tuo volo? Recupera fino a €600 di rimborso. No win, no fee: nessun rischio per te.',
