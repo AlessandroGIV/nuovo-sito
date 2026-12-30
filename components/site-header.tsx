@@ -26,7 +26,7 @@ export function SiteHeader() {
     { href: "/blog", label: t('blog') },
   ]
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#072534]/95 backdrop-blur">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#072534]">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center">
           <LogoTestata className="h-9" />

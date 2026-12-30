@@ -95,7 +95,7 @@ const COPY = {
     badges: ["Avvocati veri", "Nessun anticipo", "Assistenza personale"],
     taglineA: "Non lasciare il tuo rimborso",
     taglineB: "a terra",
-    trustTitle: "Uno studio legale vero.",
+    trustTitle: "Assistenza legale vera.",
     kpis: [
       { kpi: "600 €", cap: "compenso massimo CE 261" },
       { kpi: "0 €", cap: "anticipo richiesto" },
@@ -171,7 +171,7 @@ const COPY = {
     badges: ["Real lawyers", "No upfront fees", "Personal assistance"],
     taglineA: "Don't leave your compensation",
     taglineB: "grounded",
-    trustTitle: "A real law firm.",
+    trustTitle: "Real legal assistance.",
     kpis: [
       { kpi: "€600", cap: "maximum EC 261 compensation" },
       { kpi: "€0", cap: "upfront payment" },
