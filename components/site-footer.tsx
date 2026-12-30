@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Mail, Phone, Plane } from "lucide-react"
+import { Mail, Phone } from "lucide-react"
+import { Logo } from "@/components/logo"
 import { useLanguage } from "@/contexts/language-context"
 import { ManageCookiesButton } from "@/components/cookie/ManageCookiesButton"
 
@@ -49,11 +50,8 @@ export function SiteFooter() {
 
       <div className="container mx-auto grid gap-8 px-4 py-10 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2 text-[#FFC300] font-extrabold">
-            <Plane className="h-5 w-5" />
-            GiustiziaInVolo
-          </div>
-          <p className="mt-3 text-white/80">
+          <Logo conNome className="h-auto w-[210px] text-white" />
+          <p className="mt-5 text-white/80">
             {t('footerTagline')}
           </p>
           <p className="mt-2 text-[#FFC300] font-semibold">{t('footerSlogan')}</p>

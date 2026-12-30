@@ -24,7 +24,10 @@ export const metadata: Metadata = {
   description:
     'Volo cancellato o in ritardo di oltre 3 ore? Puoi avere diritto fino a 600 € (art. 7 Reg. CE 261/2004). Nessun anticipo, paghiamo solo se vinciamo.',
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
     apple: '/apple-touch-icon.png',
   },
 }

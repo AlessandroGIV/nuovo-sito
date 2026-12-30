@@ -194,7 +194,12 @@ export default async function BlogPostPage({ params }: Props) {
     description: post.description,
     datePublished: post.date,
     ...(post.cover ? { image: `${BASE_URL}${post.cover}` } : {}),
-    publisher: { '@type': 'Organization', name: 'Giustizia In Volo', url: BASE_URL },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Giustizia In Volo',
+      url: BASE_URL,
+      logo: { '@type': 'ImageObject', url: `${BASE_URL}/logo.png` },
+    },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/blog/${post.slug}` },
   }
 
