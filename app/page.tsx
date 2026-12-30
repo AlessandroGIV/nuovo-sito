@@ -1,5 +1,5 @@
 import HomeStartForm from "@/components/home-start-form"
-import { getAllPosts, type PostFrontmatter } from "@/lib/posts"
+import { getAllPosts, type PostMeta } from "@/lib/posts"
 import { BlogCoverImage } from "@/components/blog-cover"
 import Link from "next/link"
 import { getServerLanguage } from "@/lib/server-lang"
@@ -590,7 +590,7 @@ function BlogCard({
   variant,
   categoryLabel,
 }: {
-  post: PostFrontmatter
+  post: PostMeta
   variant: "orange" | "deep" | "stripes"
   categoryLabel: string
 }) {
@@ -609,7 +609,7 @@ function BlogCard({
             {categoryLabel}
           </span>
           <span className="flex items-center gap-1 text-[rgba(15,42,60,0.55)]">
-            <Clock className="h-[11px] w-[11px]" /> 6 min
+            <Clock className="h-[11px] w-[11px]" /> {post.readingMinutes} min
           </span>
         </div>
         <h3 className="m-0 text-[17px] font-extrabold text-[#072534] leading-snug tracking-[-0.015em] group-hover:text-[#0E3A52] transition-colors">

@@ -24,6 +24,28 @@ export interface Post extends PostFrontmatter {
   content: string
 }
 
+/** Frontmatter più i minuti di lettura calcolati sul testo intero dell'articolo */
+export interface PostMeta extends PostFrontmatter {
+  readingMinutes: number
+}
+
+/**
+ * Minuti di lettura sul testo intero, a 200 parole al minuto.
+ * Toglie blocchi di codice, tag JSX/HTML, indirizzi dei link e simboli Markdown,
+ * così conta solo le parole che il lettore legge davvero.
+ */
+export function readingMinutes(content: string): number {
+  const testo = content
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/\{#[^}]*\}/g, ' ')
+    .replace(/[#*_>|`~-]+/g, ' ')
+  const parole = testo.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+  return Math.max(1, Math.round(parole / 200))
+}
+
 /**
  * Il frontmatter YAML può dare la data come stringa ("2026-05-12") o come Date (2026-05-12 senza apici).
  * La si porta sempre a stringa AAAA-MM-GG, così ordinamento, sitemap e JSON-LD vedono lo stesso formato.
@@ -34,15 +56,15 @@ function normalizza(data: Record<string, unknown>): PostFrontmatter {
   return { ...(data as unknown as PostFrontmatter), date }
 }
 
-export function getAllPosts(): PostFrontmatter[] {
+export function getAllPosts(): PostMeta[] {
   if (!fs.existsSync(POSTS_DIR)) return []
 
   const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.mdx'))
 
   const posts = files.map((file) => {
     const raw = fs.readFileSync(path.join(POSTS_DIR, file), 'utf-8')
-    const { data } = matter(raw)
-    return normalizza(data)
+    const { data, content } = matter(raw)
+    return { ...normalizza(data), readingMinutes: readingMinutes(content) }
   })
 
   return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())

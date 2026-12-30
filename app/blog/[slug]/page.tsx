@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { ChevronRight, ArrowLeft, ArrowRight, Clock, Calendar, Tag, BadgeCheck } from 'lucide-react'
-import { getPostBySlug, getAllPosts, getAllSlugs } from '@/lib/posts'
+import { getPostBySlug, getAllPosts, getAllSlugs, readingMinutes } from '@/lib/posts'
 import { TocSidebar, type TocItem } from '../_components/toc'
 import { ShareButtons } from '../_components/share-buttons'
 import { BlogCoverImage } from '@/components/blog-cover'
@@ -80,10 +80,6 @@ function stripAnchorSyntax(content: string): string {
 }
 
 /** Estimate reading time from word count */
-function readMin(content: string) {
-  return Math.max(5, Math.round(content.split(/\s+/).length / 200))
-}
-
 // ── MDX components (paper-safe: no colour classes, CSS handles it) ──────────
 
 const mdxComponents = {
@@ -121,10 +117,10 @@ const mdxComponents = {
 
 // ── Related post card (paper) ────────────────────────────────
 
-function RelatedCard({ post }: { post: import('@/lib/posts').PostFrontmatter }) {
+function RelatedCard({ post }: { post: import('@/lib/posts').PostMeta }) {
   const cover = COVER[post.category] ?? 'cover-deep'
   const dateStr = new Date(post.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
-  const min = readMin(post.excerpt)
+  const min = post.readingMinutes
 
   return (
     <Link href={`/blog/${post.slug}`}>
@@ -182,7 +178,7 @@ export default async function BlogPostPage({ params }: Props) {
   const related = allPosts.filter((p) => p.slug !== slug).slice(0, 3)
   const toc = extractToc(post.content)
   const safeContent = stripAnchorSyntax(post.content)
-  const min = readMin(post.content)
+  const min = readingMinutes(post.content)
   const cover = COVER[post.category] ?? 'cover-deep'
   const catLabel = CAT_LABEL[post.category] ?? post.category
   const dateStr = new Date(post.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
