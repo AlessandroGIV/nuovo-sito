@@ -380,6 +380,41 @@ export const fonti = {
     stato: 'lexroom',
     verificataIl: '2026-11-08',
   },
+  moens: {
+    id: 'moens',
+    tipo: 'cgue',
+    estremi: 'Corte di giustizia UE, Quarta Sezione, 26 giugno 2019, causa C-159/18, Moens',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
+  tribNapoli6543: {
+    id: 'tribNapoli6543',
+    tipo: 'merito',
+    estremi: 'Tribunale di Napoli, 23 aprile 2026 n. 6543',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
+  tribBergamo2017: {
+    id: 'tribBergamo2017',
+    tipo: 'merito',
+    estremi: 'Tribunale di Bergamo, sez. IV, 31 ottobre 2024 n. 2017',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
+  tribBologna2090: {
+    id: 'tribBologna2090',
+    tipo: 'merito',
+    estremi: 'Tribunale di Bologna, sez. II, 18 ottobre 2023 n. 2090',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
+  tribSMCV4773: {
+    id: 'tribSMCV4773',
+    tipo: 'merito',
+    estremi: 'Tribunale di Santa Maria Capua Vetere, sez. I, 28 dicembre 2022 n. 4773',
+    stato: 'lexroom',
+    verificataIl: '2026-11-08',
+  },
 } as const satisfies Record<string, Fonte>
 
 export type FonteId = keyof typeof fonti
